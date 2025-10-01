@@ -15,7 +15,8 @@ class Guru extends Model
         'no_hp',
         'mata_pelajaran',
         'kelas_id',
-        'user_id'
+        'user_id',
+        'foto'
     ];
 
     public function kelas()

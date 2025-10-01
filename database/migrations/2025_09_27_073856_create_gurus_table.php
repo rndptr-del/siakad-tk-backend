@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('mata_pelajaran')->nullable(); // ✅ samakan dengan model
             $table->foreignId('kelas_id')->nullable()->constrained('kelas')->onDelete('set null'); // ✅ relasi ke kelas
             $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade'); // ✅ relasi ke users (akun login guru)
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
 

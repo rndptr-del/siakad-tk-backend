@@ -8,7 +8,14 @@ use Illuminate\Http\Request;
 class GuruController extends Controller
 {
     public function index() {
-        return response()->json(Guru::all());
+    $gurus = Guru::all()->map(function ($guru) {
+        if ($guru->foto) {
+            $guru->foto_url = asset('storage/'.$guru->foto);
+        }
+        return $guru;
+    });
+
+    return response()->json($gurus);
     }
 
     public function store(Request $request)
@@ -33,7 +40,11 @@ class GuruController extends Controller
 
 
     public function show($id) {
-        return response()->json(Guru::findOrFail($id));
+    $guru = Guru::findOrFail($id);
+    if ($guru->foto) {
+        $guru->foto_url = asset('storage/'.$guru->foto);
+    }
+    return response()->json($guru);
     }
 
     public function update(Request $request, $id) {

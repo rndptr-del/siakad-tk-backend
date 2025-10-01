@@ -7,9 +7,16 @@ use Illuminate\Http\Request;
 
 class SiswaController extends Controller
 {
-    public function index() {
-        return response()->json(Siswa::with('kelas')->get());
+    public function index(Request $request) {
+    $query = Siswa::with('kelas');
+
+    // jika ada query kelas_id, filter siswa berdasarkan kelas
+    if ($request->has('kelas_id')) {
+        $query->where('kelas_id', $request->kelas_id);
     }
+
+    return response()->json($query->get());
+}
 
     public function store(Request $request) {
         $siswa = Siswa::create($request->all());
