@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class MapelController extends Controller
 {
     public function index() {
-        return response()->json(Mapel::all());
+        return response()->json(Mapel::with(['guru', 'kelas'])->get());
     }
 
     public function store(Request $request) {
